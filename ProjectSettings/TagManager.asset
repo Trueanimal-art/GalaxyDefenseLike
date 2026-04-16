@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags:
+  - BaseCore
+  - Enemy
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - Enemies
+  - Water
+  - UI
+  - Projectiles
+  - Turrets
+  - Base
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 4004558475
+    locked: 0
+  - name: VFXBack
+    uniqueID: 1764460041
+    locked: 0
+  - name: Enemies
+    uniqueID: 192211275
+    locked: 0
+  - name: Projectiles
+    uniqueID: 1592310339
+    locked: 0
+  - name: Turrets
+    uniqueID: 3679520453
+    locked: 0
+  - name: UI
+    uniqueID: 482541697
+    locked: 0
+  - name: VFXFront
+    uniqueID: 431718285
+    locked: 0
