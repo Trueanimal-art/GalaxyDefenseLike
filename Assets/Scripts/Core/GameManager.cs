@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,16 +21,21 @@ public class GameManager : MonoBehaviour
 
     [Header("Level Up UI")]
     [SerializeField] private GameObject levelUpPanel;
+    [SerializeField] private int cardsPerLevelUp = 3;
 
     [Header("References")]
     [SerializeField] private PlayerController playerController;
     [SerializeField] private BaseCoreHealth baseCoreHealth;
+    [SerializeField] private CardManager cardManager;
+    [SerializeField] private TowerManager towerManager;
 
     [Header("Upgrade Values")]
     [SerializeField] private int damageUpgradeAmount = 5;
     [SerializeField] private float fireRateUpgradeAmount = 0.1f;
     [SerializeField] private int baseHealthUpgradeAmount = 20;
 
+    private readonly List<Button> cardButtons = new List<Button>();
+    private readonly List<CardDefinition> currentCardOptions = new List<CardDefinition>();
     private bool isGameOver = false;
 
     public int CurrentLevel => currentLevel;
@@ -51,6 +58,9 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         Time.timeScale = 1f;
+
+        EnsureReferences();
+        SetupCardButtons();
 
         UpdateLevelUI();
         UpdateXpUI();
@@ -115,6 +125,8 @@ public class GameManager : MonoBehaviour
         if (isGameOver)
             return;
 
+        PrepareCardOptions();
+
         if (levelUpPanel != null)
         {
             levelUpPanel.SetActive(true);
@@ -136,32 +148,223 @@ public class GameManager : MonoBehaviour
 
     public void SelectDamageUpgrade()
     {
-        if (playerController != null)
-        {
-            playerController.IncreaseDamage(damageUpgradeAmount);
-        }
-
-        HideLevelUpPanel();
+        ApplyCard(new CardDefinition("legacy_damage", "Damage Upgrade", $"+{damageUpgradeAmount} player damage", UpgradeCardType.PlayerDamage, CardRarity.Common, 1, intAmount: damageUpgradeAmount));
     }
 
     public void SelectFireRateUpgrade()
     {
-        if (playerController != null)
+        ApplyCard(new CardDefinition("legacy_fire_rate", "Fire Rate Upgrade", $"-{fireRateUpgradeAmount:0.##}s player fire delay", UpgradeCardType.PlayerFireRate, CardRarity.Common, 1, floatAmount: fireRateUpgradeAmount));
+    }
+
+    public void SelectBaseHealthUpgrade()
+    {
+        ApplyCard(new CardDefinition("legacy_base_hp", "Base Health Upgrade", $"+{baseHealthUpgradeAmount} max base HP", UpgradeCardType.BaseMaxHealth, CardRarity.Common, 1, intAmount: baseHealthUpgradeAmount));
+    }
+
+    public void SelectCard(int cardIndex)
+    {
+        if (cardIndex < 0 || cardIndex >= currentCardOptions.Count)
+            return;
+
+        ApplyCard(currentCardOptions[cardIndex]);
+    }
+
+    private void ApplyCard(CardDefinition card)
+    {
+        if (card == null)
+            return;
+
+        switch (card.Type)
         {
-            playerController.ReduceFireInterval(fireRateUpgradeAmount);
+            case UpgradeCardType.PlayerDamage:
+                if (playerController != null)
+                {
+                    playerController.IncreaseDamage(card.IntAmount);
+                }
+                break;
+
+            case UpgradeCardType.PlayerFireRate:
+                if (playerController != null)
+                {
+                    playerController.ReduceFireInterval(card.FloatAmount);
+                }
+                break;
+
+            case UpgradeCardType.PlayerRange:
+                if (playerController != null)
+                {
+                    playerController.IncreaseAttackRange(card.FloatAmount);
+                }
+                break;
+
+            case UpgradeCardType.BaseMaxHealth:
+                if (baseCoreHealth != null)
+                {
+                    baseCoreHealth.IncreaseMaxHealth(card.IntAmount);
+                }
+                break;
+
+            case UpgradeCardType.BaseHeal:
+                if (baseCoreHealth != null)
+                {
+                    baseCoreHealth.Heal(card.IntAmount);
+                }
+                break;
+
+            case UpgradeCardType.BuildTower:
+                if (towerManager != null)
+                {
+                    towerManager.TryBuildNextTower(card.TowerDefinition);
+                }
+                break;
+
+            case UpgradeCardType.TowerDamage:
+                if (towerManager != null)
+                {
+                    towerManager.IncreaseAllTowerDamage(card.IntAmount);
+                }
+                break;
+
+            case UpgradeCardType.TowerFireRate:
+                if (towerManager != null)
+                {
+                    towerManager.ReduceAllTowerFireIntervals(card.FloatAmount);
+                }
+                break;
+
+            case UpgradeCardType.TowerRange:
+                if (towerManager != null)
+                {
+                    towerManager.IncreaseAllTowerRanges(card.FloatAmount);
+                }
+                break;
         }
 
         HideLevelUpPanel();
     }
 
-    public void SelectBaseHealthUpgrade()
+    private void EnsureReferences()
     {
-        if (baseCoreHealth != null)
+        if (playerController == null)
         {
-            baseCoreHealth.IncreaseMaxHealth(baseHealthUpgradeAmount);
+            playerController = FindObjectOfType<PlayerController>();
         }
 
-        HideLevelUpPanel();
+        if (baseCoreHealth == null)
+        {
+            baseCoreHealth = FindObjectOfType<BaseCoreHealth>();
+        }
+
+        if (cardManager == null)
+        {
+            cardManager = FindObjectOfType<CardManager>();
+        }
+
+        if (cardManager == null)
+        {
+            cardManager = gameObject.AddComponent<CardManager>();
+        }
+
+        cardManager.Initialize();
+
+        if (towerManager == null)
+        {
+            towerManager = FindObjectOfType<TowerManager>();
+        }
+
+        if (towerManager == null)
+        {
+            GameObject towerManagerObject = new GameObject("TowerManager");
+            towerManager = towerManagerObject.AddComponent<TowerManager>();
+        }
+
+        if (playerController != null)
+        {
+            towerManager.Configure(playerController.ProjectilePrefab, playerController.ProjectilesContainer);
+        }
+
+        towerManager.Initialize();
+    }
+
+    private void SetupCardButtons()
+    {
+        cardButtons.Clear();
+
+        if (levelUpPanel == null)
+            return;
+
+        Button[] buttons = levelUpPanel.GetComponentsInChildren<Button>(true)
+            .OrderBy(button => button.name)
+            .ToArray();
+
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            Button button = buttons[i];
+            int cardIndex = i;
+            button.onClick = new Button.ButtonClickedEvent();
+            button.onClick.AddListener(() => SelectCard(cardIndex));
+            cardButtons.Add(button);
+        }
+    }
+
+    private void PrepareCardOptions()
+    {
+        currentCardOptions.Clear();
+
+        if (cardManager == null)
+        {
+            EnsureReferences();
+        }
+
+        int optionCount = cardButtons.Count > 0 ? Mathf.Min(cardsPerLevelUp, cardButtons.Count) : cardsPerLevelUp;
+        currentCardOptions.AddRange(cardManager.DrawOptions(optionCount, IsCardAvailable));
+
+        if (currentCardOptions.Count == 0)
+        {
+            currentCardOptions.Add(new CardDefinition("fallback_damage", "Damage Upgrade", $"+{damageUpgradeAmount} player damage", UpgradeCardType.PlayerDamage, CardRarity.Common, 1, intAmount: damageUpgradeAmount));
+        }
+
+        UpdateCardButtons();
+    }
+
+    private bool IsCardAvailable(CardDefinition card)
+    {
+        switch (card.Type)
+        {
+            case UpgradeCardType.BuildTower:
+                return towerManager != null && towerManager.HasFreeSlot;
+
+            case UpgradeCardType.TowerDamage:
+            case UpgradeCardType.TowerFireRate:
+            case UpgradeCardType.TowerRange:
+                return towerManager != null && towerManager.HasBuiltTower;
+
+            case UpgradeCardType.BaseHeal:
+                return baseCoreHealth != null && baseCoreHealth.CurrentHealth < baseCoreHealth.MaxHealth;
+
+            default:
+                return true;
+        }
+    }
+
+    private void UpdateCardButtons()
+    {
+        for (int i = 0; i < cardButtons.Count; i++)
+        {
+            Button button = cardButtons[i];
+            bool hasCard = i < currentCardOptions.Count;
+            button.gameObject.SetActive(hasCard);
+
+            if (!hasCard)
+                continue;
+
+            TextMeshProUGUI label = button.GetComponentInChildren<TextMeshProUGUI>(true);
+
+            if (label != null)
+            {
+                label.text = currentCardOptions[i].GetButtonText();
+            }
+        }
     }
 
     public void GameOver()

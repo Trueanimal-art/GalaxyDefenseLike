@@ -16,6 +16,9 @@ public class PlayerController : MonoBehaviour
 
     private float fireTimer;
 
+    public GameObject ProjectilePrefab => projectilePrefab;
+    public Transform ProjectilesContainer => projectilesContainer;
+
     private void Update()
     {
         fireTimer += Time.deltaTime;
@@ -143,11 +146,14 @@ public class PlayerController : MonoBehaviour
 
     public void ReduceFireInterval(float amount)
     {
-        fireInterval -= amount;
-
-        if (fireInterval < 0.15f)
-            fireInterval = 0.15f;
+        fireInterval = Mathf.Max(0.15f, fireInterval - amount);
 
         Debug.Log($"Player fire interval reduced to: {fireInterval}");
+    }
+
+    public void IncreaseAttackRange(float amount)
+    {
+        attackRange += amount;
+        Debug.Log($"Player attack range increased to: {attackRange}");
     }
 }
