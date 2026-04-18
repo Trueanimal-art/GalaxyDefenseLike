@@ -1,15 +1,11 @@
 using UnityEngine;
 
-public class TowerSlot
+public class TowerSlot : MonoBehaviour
 {
-    public TowerSlot(Vector2 position, GameObject slotView)
-    {
-        Position = position;
-        SlotView = slotView;
-    }
+    [SerializeField] private Transform buildPoint;
+    [SerializeField] private GameObject slotView;
 
-    public Vector2 Position { get; }
-    public GameObject SlotView { get; }
+    public Vector3 Position => buildPoint != null ? buildPoint.position : transform.position;
     public TowerController Tower { get; private set; }
     public bool IsOccupied => Tower != null;
 
@@ -17,9 +13,11 @@ public class TowerSlot
     {
         Tower = tower;
 
-        if (SlotView != null)
+        GameObject view = slotView != null ? slotView : gameObject;
+
+        if (view != null)
         {
-            SlotView.SetActive(tower == null);
+            view.SetActive(tower == null);
         }
     }
 }

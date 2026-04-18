@@ -9,6 +9,10 @@ public class CardManager : MonoBehaviour
     [SerializeField] private bool useGeneratedDefaultCards = true;
     [SerializeField] private List<CardDefinition> customCards = new List<CardDefinition>();
 
+    [Header("Offer Tuning")]
+    [Min(1)]
+    [SerializeField] private int buildTowerWeightMultiplier = 18;
+
     private readonly List<CardDefinition> cardPool = new List<CardDefinition>();
 
     public IReadOnlyList<CardDefinition> CardPool => cardPool;
@@ -58,14 +62,14 @@ public class CardManager : MonoBehaviour
 
         foreach (CardDefinition card in cards)
         {
-            totalWeight += Mathf.Max(1, card.Weight);
+            totalWeight += GetEffectiveWeight(card);
         }
 
         int roll = UnityEngine.Random.Range(0, totalWeight);
 
         foreach (CardDefinition card in cards)
         {
-            roll -= Mathf.Max(1, card.Weight);
+            roll -= GetEffectiveWeight(card);
 
             if (roll < 0)
             {
@@ -74,6 +78,18 @@ public class CardManager : MonoBehaviour
         }
 
         return cards[cards.Count - 1];
+    }
+
+    private int GetEffectiveWeight(CardDefinition card)
+    {
+        int weight = Mathf.Max(1, card.Weight);
+
+        if (card.Type == UpgradeCardType.BuildTower)
+        {
+            weight *= Mathf.Max(1, buildTowerWeightMultiplier);
+        }
+
+        return weight;
     }
 
     private void BuildDefaultCards()
@@ -130,31 +146,40 @@ public class CardManager : MonoBehaviour
     private void AddTowerBuildCards()
     {
         AddCard(
-            "tower_build_sentinel",
-            "Build Sentinel Tower",
-            "Add an auto tower to a free slot",
-            UpgradeCardType.BuildTower,
-            CardRarity.Uncommon,
-            8,
-            towerDefinition: new TowerDefinition("Sentinel Tower", 4, 1.1f, 9f, new Color(0.25f, 0.85f, 1f)));
-
-        AddCard(
-            "tower_build_cannon",
-            "Build Cannon Tower",
+            "tower_build_rocket",
+            "Build Rocket Tower",
             "Slower tower with heavier shots",
             UpgradeCardType.BuildTower,
             CardRarity.Rare,
             4,
-            towerDefinition: new TowerDefinition("Cannon Tower", 8, 1.6f, 8f, new Color(1f, 0.55f, 0.2f)));
+            towerDefinition: new TowerDefinition(TowerDefinition.RocketTowerName, 8, 1.6f, 8f, new Color(0.25f, 0.85f, 1f)));
 
         AddCard(
-            "tower_build_repeater",
-            "Build Repeater Tower",
+            "tower_build_arc_nexus",
+            "Build Arc Nexus Tower",
+            "Add an auto tower to a free slot",
+            UpgradeCardType.BuildTower,
+            CardRarity.Uncommon,
+            8,
+            towerDefinition: new TowerDefinition(TowerDefinition.ArcNexusTowerName, 4, 1.1f, 9f, new Color(1f, 0.55f, 0.2f)));
+
+        AddCard(
+            "tower_build_rail",
+            "Build Rail Tower",
+            "Precise tower with heavier shots",
+            UpgradeCardType.BuildTower,
+            CardRarity.Rare,
+            4,
+            towerDefinition: new TowerDefinition(TowerDefinition.RailTowerName, 8, 1.6f, 9f, new Color(0.45f, 1f, 0.45f)));
+
+        AddCard(
+            "tower_build_hive",
+            "Build Hive Tower",
             "Fast tower with lighter shots",
             UpgradeCardType.BuildTower,
             CardRarity.Rare,
             4,
-            towerDefinition: new TowerDefinition("Repeater Tower", 3, 0.65f, 7.5f, new Color(0.45f, 1f, 0.45f)));
+            towerDefinition: new TowerDefinition(TowerDefinition.HiveTowerName, 3, 0.65f, 7.5f, new Color(0.65f, 0.45f, 1f)));
     }
 
     private void AddTowerUpgradeCards()

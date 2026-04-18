@@ -272,18 +272,15 @@ public class GameManager : MonoBehaviour
             towerManager = FindObjectOfType<TowerManager>();
         }
 
-        if (towerManager == null)
-        {
-            GameObject towerManagerObject = new GameObject("TowerManager");
-            towerManager = towerManagerObject.AddComponent<TowerManager>();
-        }
-
-        if (playerController != null)
+        if (towerManager != null && playerController != null)
         {
             towerManager.Configure(playerController.ProjectilePrefab, playerController.ProjectilesContainer);
         }
 
-        towerManager.Initialize();
+        if (towerManager != null)
+        {
+            towerManager.Initialize();
+        }
     }
 
     private void SetupCardButtons()
@@ -332,7 +329,7 @@ public class GameManager : MonoBehaviour
         switch (card.Type)
         {
             case UpgradeCardType.BuildTower:
-                return towerManager != null && towerManager.HasFreeSlot;
+                return towerManager != null && towerManager.CanBuildTower(card.TowerDefinition);
 
             case UpgradeCardType.TowerDamage:
             case UpgradeCardType.TowerFireRate:

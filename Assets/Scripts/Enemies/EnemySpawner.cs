@@ -7,10 +7,6 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private float spawnInterval = 1f;
     [SerializeField] private float spawnRangeX = 3.5f;
 
-    [Header("Direction Settings")]
-    [SerializeField] private float minAngle = -25f;
-    [SerializeField] private float maxAngle = 25f;
-
     private float timer;
 
     private void Update()
@@ -46,9 +42,7 @@ public class EnemySpawner : MonoBehaviour
 
         if (enemyMover != null)
         {
-            float randomAngle = Random.Range(minAngle, maxAngle);
-            Vector2 direction = Quaternion.Euler(0f, 0f, randomAngle) * Vector2.down;
-            enemyMover.SetMoveDirection(direction);
+            enemyMover.SetMoveDirection(Vector2.down);
         }
     }
 }

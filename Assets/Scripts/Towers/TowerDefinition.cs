@@ -4,6 +4,11 @@ using UnityEngine;
 [Serializable]
 public class TowerDefinition
 {
+    public const string RocketTowerName = "Rocket Tower";
+    public const string ArcNexusTowerName = "Arc Nexus Tower";
+    public const string RailTowerName = "Rail Tower";
+    public const string HiveTowerName = "Hive Tower";
+
     [SerializeField] private string displayName = "Tower";
     [SerializeField] private int damage = 4;
     [SerializeField] private float fireInterval = 1f;
