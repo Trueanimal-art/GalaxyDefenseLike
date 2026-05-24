@@ -42,6 +42,7 @@ GameObject:
   - component: {fileID: 8287564421430703871}
   - component: {fileID: 3371978986972226660}
   - component: {fileID: 385658360304763238}
+  - component: {fileID: 900100000000000004}
   m_Layer: 0
   m_Name: TowerHive
   m_TagString: Untagged
@@ -131,6 +132,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   projectilePrefab: {fileID: 8572398213805499212, guid: 8f510c8c7e1f9874d9acf58943eb7c7f, type: 3}
   projectilesContainer: {fileID: 0}
+  firePoint: {fileID: 8381933980370016342}
   fireInterval: 1
   attackRange: 8
   projectileDamage: 4
+  attackBehavior: {fileID: 900100000000000004}
+--- !u!114 &900100000000000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6056600829460683314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4df501a2b3c44d5e8f90112233447788, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  activationRange: 5
+  rotationSpeed: 180
+  dronePrefab: {fileID: 0}
+  droneCount: 3
+  maxDroneCount: 15
+  droneDamage: 2
+  droneFireInterval: 0.75
+  droneOrbitRadius: 0.65
+  droneOrbitSpeed: 180
+  droneAttackRange: 5.5
+  droneProjectileSpeed: 8

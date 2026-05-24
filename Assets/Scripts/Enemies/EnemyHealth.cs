@@ -2,21 +2,28 @@ using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-    [SerializeField] private int maxHealth = 10;
-    [SerializeField] private int xpReward = 5;
+    [SerializeField] protected int maxHealth = 10;
+    [SerializeField] protected int xpReward = 5;
 
-    private int currentHealth;
+    protected int currentHealth;
 
     public int CurrentHealth => currentHealth;
+    public int MaxHealth => maxHealth;
 
-    private void Start()
+    protected virtual void Start()
     {
-        currentHealth = maxHealth;
+        SetCurrentHealth(maxHealth);
     }
 
-    public void TakeDamage(int damage)
+    public virtual void TakeDamage(int damage)
     {
+        if (damage <= 0)
+        {
+            return;
+        }
+
         currentHealth -= damage;
+        OnHealthChanged();
 
         if (currentHealth <= 0)
         {
@@ -24,7 +31,7 @@ public class EnemyHealth : MonoBehaviour
         }
     }
 
-    private void Die()
+    protected virtual void Die()
     {
         if (GameManager.Instance != null)
         {
@@ -32,5 +39,15 @@ public class EnemyHealth : MonoBehaviour
         }
 
         Destroy(gameObject);
+    }
+
+    protected void SetCurrentHealth(int value)
+    {
+        currentHealth = Mathf.Clamp(value, 0, maxHealth);
+        OnHealthChanged();
+    }
+
+    protected virtual void OnHealthChanged()
+    {
     }
 }

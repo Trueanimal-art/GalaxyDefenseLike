@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7527476860383043928}
   - component: {fileID: 8445064310806764727}
   - component: {fileID: 8150536020830976585}
+  - component: {fileID: 900100000000000003}
   m_Layer: 0
   m_Name: TowerRail
   m_TagString: Untagged
@@ -100,9 +101,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   projectilePrefab: {fileID: 8572398213805499212, guid: 8f510c8c7e1f9874d9acf58943eb7c7f, type: 3}
   projectilesContainer: {fileID: 0}
+  firePoint: {fileID: 4141949030973040742}
   fireInterval: 1
   attackRange: 8
   projectileDamage: 4
+  attackBehavior: {fileID: 900100000000000003}
+--- !u!114 &900100000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2550454440185696519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ce4f901a2b34c5d8e9f001122334466, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damageBonus: 12
+  prioritizeEliteEnemies: 1
+  beamDuration: 0.06
+  beamColor: {r: 0.65, g: 1, b: 0.55, a: 1}
+  beamWidth: 0.05
 --- !u!1 &4061938174603564647
 GameObject:
   m_ObjectHideFlags: 0

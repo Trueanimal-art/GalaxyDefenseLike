@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8329568191944608018}
   - component: {fileID: 2360329297956575483}
   - component: {fileID: 1916438763797433470}
+  - component: {fileID: 900100000000000001}
   m_Layer: 0
   m_Name: TowerArcNexus
   m_TagString: Untagged
@@ -100,9 +101,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   projectilePrefab: {fileID: 8572398213805499212, guid: 8f510c8c7e1f9874d9acf58943eb7c7f, type: 3}
   projectilesContainer: {fileID: 0}
+  firePoint: {fileID: 781550013045779969}
   fireInterval: 1
   attackRange: 8
   projectileDamage: 4
+  attackBehavior: {fileID: 900100000000000001}
+--- !u!114 &900100000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3341231461386269818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ac3d7e8f9014b2ca5d6e7f8091a2b3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  chainCount: 4
+  chainRange: 2.5
+  chainFalloff: 0.65
+  arcDuration: 0.08
+  arcColor: {r: 0.35, g: 0.9, b: 1, a: 1}
+  arcWidth: 0.04
 --- !u!1 &5302280769214465101
 GameObject:
   m_ObjectHideFlags: 0

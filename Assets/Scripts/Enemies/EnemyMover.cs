@@ -8,21 +8,40 @@ public class EnemyMover : MonoBehaviour
 
     private Vector2 moveDirection = Vector2.down;
     private Rigidbody2D rb;
+    private bool movementEnabled = true;
+
+    public float MoveSpeed => moveSpeed;
+    public int DamageToBase => damageToBase;
+    public bool MovementEnabled => movementEnabled;
 
     public void SetMoveDirection(Vector2 direction)
     {
-        moveDirection = direction.normalized;
+        if (direction.sqrMagnitude > 0.0001f)
+        {
+            moveDirection = direction.normalized;
+        }
+    }
+
+    public void SetMovementEnabled(bool isEnabled)
+    {
+        movementEnabled = isEnabled;
     }
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        rb.gravityScale = 0f;
+        rb.freezeRotation = true;
     }
 
     private void FixedUpdate()
     {
-        Vector2 newPosition = rb.position + moveDirection * moveSpeed * Time.fixedDeltaTime;
-        rb.MovePosition(newPosition);
+        if (movementEnabled)
+        {
+            Vector2 newPosition = rb.position + moveDirection * moveSpeed * Time.fixedDeltaTime;
+            rb.MovePosition(newPosition);
+        }
 
         if (transform.position.y < -10f)
         {

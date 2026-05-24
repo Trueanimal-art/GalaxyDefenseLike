@@ -1116,11 +1116,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyPrefab: {fileID: 5572680685569061899, guid: ac3b9b9d79a01f3498f386f477b50e8b, type: 3}
+  enemyPrefabs:
+  - prefab: {fileID: 5572680685569061899, guid: ac3b9b9d79a01f3498f386f477b50e8b, type: 3}
+    weight: 50
+  - prefab: {fileID: 5572680685569061899, guid: aa9a5795953f8c944adbb3a3d2336a29, type: 3}
+    weight: 25
+  - prefab: {fileID: 5572680685569061899, guid: d4eaf3d35d803bd41b190ea343ebad13, type: 3}
+    weight: 15
+  - prefab: {fileID: 5572680685569061899, guid: f6f598f49681d4d4699f70e55a3d9c88, type: 3}
+    weight: 8
+  - prefab: {fileID: 5572680685569061899, guid: f34e004d9b463904b90688c8967585ce, type: 3}
+    weight: 2
   enemiesContainer: {fileID: 948923414}
   spawnInterval: 1
   spawnRangeX: 3.5
-  minAngle: -25
-  maxAngle: 25
 --- !u!1 &715270080
 GameObject:
   m_ObjectHideFlags: 0

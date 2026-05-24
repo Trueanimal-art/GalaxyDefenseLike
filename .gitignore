@@ -33,3 +33,15 @@ Recordings/
 
 # Unity generated
 sysinfo.txt
+
+# Windows / macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
